@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>מסע בין כוכבי הכסף</title>
+<meta name="claude:search" content="משחק חלל חינוכי בעברית על כסף ופיננסים. הספינה שלכם עוברת עשרה כוכבי לכת, וכל אחד מהם מציב שתי שאלות על שיווק, הונאות, אשראי וריבית. יש מגנים, ארנק, רצף ומשוב מיידי נכון או לא נכון עם הסבר. בסוף מקבלים דרגה ושאלות לדיון. נראה כמו משחק מסע בחלל.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: one centered column over a drifting starfield. A route of ten planets shows progress; the ship sits on the current planet. Single dark look by choice. */
+:root{
+  color-scheme:dark;
+  --bg:#070b1f;--surface:#101736;--surface2:#18204a;--ink:#eaf0ff;--muted:#a9b6dd;--line:#3a4a96;
+  --cyan:#4fd1ff;--amber:#ffb938;--pink:#ff5fa2;--mint:#46e0a0;--violet:#9a7bff;
+  --on-bright:#08122e;--good-bg:#0f3a35;--bad-bg:#4a1530;
+  --display:'Rubik','Heebo',system-ui,sans-serif;--body:'Heebo',system-ui,sans-serif;
+}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% -10%,#1a2670 0%,var(--bg) 55%);background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;direction:rtl;
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:740px;margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.15}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.5px;color:var(--cyan)}
+.hud{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:700;font-size:15px;background:rgba(16,23,54,.85);font-variant-numeric:tabular-nums}
+.shield{letter-spacing:3px;color:var(--cyan)}
+.card{background:rgba(16,23,54,.92);border:1.5px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 0 0 1px rgba(79,209,255,.08),0 12px 40px rgba(0,0,0,.45)}
+.btn{border:0;background:var(--amber);color:var(--on-bright);border-radius:12px;padding:12px 24px;font-weight:800;font-size:18px;min-height:48px;font-family:var(--display)}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.hero h1{font-size:clamp(38px,9vw,60px);font-weight:800;background:linear-gradient(90deg,var(--cyan),var(--violet) 60%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-family:var(--display);font-weight:700;color:var(--amber);font-size:19px;margin-top:6px}
+.brief{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px;list-style:none;margin:0;padding:0}
+.pl{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12.5px;line-height:1.2;color:var(--muted);font-weight:500;position:relative;padding-top:20px}
+.pl .orb{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:16px;color:var(--on-bright);box-shadow:inset -6px -6px 10px rgba(0,0,0,.35)}
+.pl.now{color:var(--ink);font-weight:700}
+.pl.now .orb{box-shadow:inset -6px -6px 10px rgba(0,0,0,.35),0 0 0 3px var(--bg),0 0 0 5px var(--amber),0 0 18px var(--amber)}
+.pl.done .orb{opacity:.55}
+.pl .ship{position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:26px;height:22px}
+.o0{background:#ff8f6b}.o1{background:#c9b6ff}.o2{background:#6be0ff}.o3{background:#ff5fa2}.o4{background:#ffd75f}
+.o5{background:#7dffb4}.o6{background:#8f95b8}.o7{background:#ffa95f}.o8{background:#7aa2ff}.o9{background:#f2f5ff}
+.tag{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;background:var(--surface2);border:1.5px solid var(--line);color:var(--cyan)}
+.q{font-family:var(--display);font-weight:700;font-size:clamp(20px,4.6vw,26px);line-height:1.35;margin:12px 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opts.tf{flex-direction:row}
+.opts.tf .opt{flex:1;justify-content:center;font-size:20px;font-weight:700}
+.opt{display:flex;align-items:center;gap:12px;text-align:right;width:100%;min-height:58px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface2);padding:10px 14px;font-size:17px;line-height:1.35}
+.opt:hover:not(:disabled){border-color:var(--cyan);background:#1d2760}
+.opt:disabled{cursor:default}
+.opt .ltr{flex:none;width:30px;height:30px;border-radius:50%;background:var(--cyan);color:var(--on-bright);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.opt.correct{background:var(--good-bg);border:2.5px solid var(--mint)}
+.opt.wrong{background:var(--bad-bg);border:2.5px solid var(--pink)}
+.ot{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.nt{font-size:14px;line-height:1.35;color:var(--muted);font-weight:400}
+.opt .mark{margin-inline-start:auto;font-weight:800;font-size:15px;white-space:nowrap}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;border:2px solid var(--line)}
+.fb.ok{background:var(--good-bg);border-color:var(--mint)}
+.fb.no{background:var(--bad-bg);border-color:var(--pink)}
+.fb h3{font-size:24px}
+.fb .why{margin-top:6px}
+.fb .pts{margin-top:6px;font-weight:700}
+.fb .row{margin-top:12px}
+.end h2{font-size:clamp(28px,7vw,42px);color:var(--amber)}
+.score{font-family:var(--display);font-weight:800;font-size:54px;font-variant-numeric:tabular-nums;color:var(--cyan)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding:0;margin:12px 0 0;list-style:none}
+.res li{display:flex;justify-content:space-between;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-size:15px;background:var(--surface2)}
+.res b{font-family:var(--display);letter-spacing:2px;white-space:nowrap}
+ol.disc{margin:10px 0 0;padding-inline-start:24px;display:flex;flex-direction:column;gap:10px}
+.foot{font-size:14px;color:var(--muted);text-align:center}
+@media (max-width:480px){.opts.tf{flex-direction:column}.pl{font-size:12px}}
+@media (prefers-reduced-motion:no-preference){
+  .card{animation:in .25s ease-out}
+  @keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card.hit{animation:hit .4s}
+  @keyframes hit{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  .pl .ship{animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
+}
+</style>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="wrap" lang="he">
+<div class="top"><div class="brand">מסע בין כוכבי הכסף</div><div class="hud" id="hud" hidden><div class="pill">קופת הצוות: <span id="score">0</span> ₪</div><div class="pill">רצף: <span id="streak">0</span></div><div class="pill" id="shp">מגנים: <span class="shield" id="shield" aria-hidden="true"></span></div></div></div>
+
+<section id="s-start" class="card hero">
+<h1>מסע בין כוכבי הכסף</h1>
+<div class="sub">עשרה כוכבי לכת, עשרים החלטות, גלקסיה אחת להציל</div>
+<div class="brief">
+<p>שנת 2300. ענן של הונאות ושמועות על ״רווח מובטח״ מסתיר את מגדלור הכסף של הגלקסיה, והצוות שלכם נשלח להפעיל אותו מחדש. בכל כוכב לכת מחכות שתי שאלות. תשובה נכונה מטעינה את קופת הצוות ב־100 ₪, ושלוש נכונות ברצף מוסיפות בונוס של 50 ₪ ומתקנות מגן.</p>
+<p>תשובה שגויה פוגעת באחד משלושת המגנים, אבל המסע ממשיך. אחרי כל תשובה תקבלו מיד משוב והסבר קצר. אין הרשמה ולא מזינים פרטים אישיים.</p>
+</div>
+<ul class="route" id="map" style="margin-top:18px"></ul>
+<div class="row" style="margin-top:18px"><button class="btn" id="go" type="button">מזנקים לחלל</button></div>
+</section>
+
+<section id="s-play" hidden>
+<ul class="route" id="prog" aria-hidden="true" style="margin-bottom:12px"></ul>
+<div class="card" id="qcard">
+<span class="tag" id="tag"></span>
+<h2 class="q" id="q"></h2>
+<div class="opts" id="opts"></div>
+<div id="fb" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="s-end" class="card end" hidden>
+<h2 id="rank"></h2>
+<div class="score" id="fscore"></div>
+<p id="fmsg" style="margin-top:4px"></p>
+<ul class="res" id="res"></ul>
+<h3 style="margin-top:22px;font-size:22px;color:var(--cyan)">שאלות לדיון אחרי המשחק</h3>
+<ol class="disc">
+<li>באיזו שאלה פגעו במגנים שלכם, ומה השתנה בחשיבה אחרי שקראתם את ההסבר? איך תזהו מצב דומה בחיים האמיתיים?</li>
+<li>אילו טריקים שיווקיים או הודעות הונאה מהמסע כבר פגשתם בעצמכם בחנות או ברשת? מה עשיתם אז, ומה תעשו אחרת מעכשיו?</li>
+<li>במשחק ידעתם מיד אם צדקתם. מה קורה בחיים האמיתיים כשהמחיר של החלטה לא טובה מגיע רק אחרי חודשים, למשל בריבית על מינוס או הלוואה?</li>
+<li>איזה חישוב הפתיע אתכם, בריבית פשוטה או בריבית דריבית? איך תשתמשו בו כדי לבחור בין הצעת חיסכון להצעת הלוואה?</li>
+<li>איזה כלל פיננסי אחד מהמסע הייתם מלמדים אח או חבר צעיר, ואיך הייתם מסבירים אותו בשני משפטים?</li>
+</ol>
+<div class="row" style="margin-top:20px"><button class="btn" id="again" type="button">מזנקים שוב</button></div>
+</section>
+<p class="foot">נוצר בעזרת בינה מלאכותית בהשתלמות חינוך פיננסי למורי חט״ב ותיכון, תשפ״ז · דקלה גונן קליין, שרית מיוחס, איריס אפרת ומירב רימון</p>
+</div>
+<script>
+(function(){
+var PL=['כוכב ההטיות','ירח הקניון','כוכב ההמתנה','תחנת הפישינג','ערפילית הכרטיסים','מגדלור התדפיס','חור המינוס','טבעות הריבית','גלקסיית הדריבית','מפקדת בנק ישראל'];
+var TF=['נכון','לא נכון'];
+var Q=[
+{s:0,q:'נועה קנתה מנוי לחדר כושר ב־1,200 ₪ לשנה ואינה הולכת. חברה אומרת: ״חבל לבטל, כבר שילמת״. איזו הטיה זו?',o:['עלות שקועה','אפקט העדר','הטיית אישור'],a:0,x:['עלות שקועה: הכסף כבר שולם ואי אפשר להחזירו, ולכן הוא לא אמור להכריע.','אפקט העדר הוא הליכה אחרי מה שהרוב עושה, וכאן זה לא העניין.','הטיית אישור היא חיפוש מידע שתומך בדעה שכבר יש לנו, וכאן מדובר בכסף ששולם.'],e:'עלות שקועה היא כסף ששולם ואי אפשר להחזיר. ההחלטה צריכה להתבסס על מה שיקרה מעכשיו, לא על מה שכבר הוצא.'},
+{s:0,tf:1,q:'כשכל הכיתה קונה את אותו מוצר, זה סימן בטוח שהקנייה מתאימה גם לך.',a:1,e:'זה אפקט העדר. מה שהרוב עושה לא בהכרח מתאים לתקציב ולצרכים שלך.'},
+{s:1,q:'למה בסופרים מניחים ממתקים ליד הקופה?',o:['כי אין להם מקום אחר','כי הקונים עייפים ונוטים לקנייה אימפולסיבית בזמן ההמתנה','כי ממתקים נמכרים רק שם'],a:1,x:['המיקום לא מקרי, החנות בוחרת אותו בכוונה.','נכון: בזמן ההמתנה בתור קל להתפתות לקנייה אימפולסיבית.','ממתקים נמכרים בכל מקום, ובחנות ממקמים אותם ליד הקופה בכוונה.'],e:'בזמן ההמתנה בתור קל להתפתות. זו קנייה אימפולסיבית שהחנות מתכננת מראש.'},
+{s:1,tf:1,q:'מחיר של 99.90 ₪ נראה לרבים זול יותר מ־100 ₪, כי המוח מתמקד בספרה הראשונה.',a:0,e:'זה טריק תמחור נפוץ. ההפרש הוא 10 אגורות, אבל התחושה היא של מחיר נמוך יותר.'},
+{s:2,q:'דנה יכולה לקבל 200 ₪ היום או 300 ₪ בעוד שנה. ריבית החיסכון היא 5% בשנה. מה משתלם יותר?',o:['200 ₪ היום','300 ₪ בעוד שנה','אין הבדל'],a:1,x:['200 ₪ בריבית 5% יגיעו רק ל־210 ₪ אחרי שנה.','נכון: 300 ₪ גדולים מ־210 ₪ שהיו נצברים בחיסכון.','יש הבדל ברור: 300 ₪ הם 90 ₪ יותר מהסכום עם הריבית.'],e:'200 ₪ בריבית 5% יהפכו ל־210 ₪ אחרי שנה, פחות מ־300 ₪. כדאי לחכות.'},
+{s:2,tf:1,q:'דחיית סיפוקים פירושה לא לקנות כלום ולחיות בצמצום.',a:1,e:'זה איזון. מוותרים על הנאה מיידית כדי להגיע ליעד גדול יותר, ועדיין נהנים בדרך.'},
+{s:3,q:'מגיעה הודעה ״מהבנק״ עם קישור: ״חשבונך ננעל, היכנס מיד״. מה עושים?',o:['לוחצים ומזינים פרטים','נכנסים לאפליקציה הרשמית בעצמנו ומדווחים על ההודעה','עונים להודעה ושואלים אם היא אמיתית'],a:1,x:['לחיצה ומסירת פרטים מעבירה אותם ישירות לנוכל.','נכון: בודקים בערוץ הרשמי ומדווחים על ההודעה.','מענה להודעה מאשר לנוכל שהמספר פעיל ומזמין ניסיונות נוספים.'],e:'הודעה דחופה עם קישור היא סימן לפישינג. בודקים רק בערוץ הרשמי, בלי ללחוץ.'},
+{s:3,tf:1,q:'נציג בנק אמיתי יבקש ממך בטלפון את הקוד החד־פעמי שנשלח אליך ב־SMS.',a:1,e:'הקוד נועד רק לך. מי שמבקש אותו הוא כנראה נוכל שמנסה להיכנס לחשבון.'},
+{s:4,q:'מה קורה כשמשלמים בכרטיס חיוב מיידי (דביט)?',o:['הסכום יורד מהחשבון מיד או בסמוך לקנייה','החיוב נדחה לחודש הבא','אין חיוב כלל'],a:0,x:['נכון: בדביט הכסף יורד מיד מהחשבון.','זה תיאור של כרטיס אשראי ולא של דביט.','תמיד יש חיוב, רק מועדו משתנה.'],e:'דביט מושך את הכסף מיד מהחשבון. באשראי החיוב נדחה למועד קבוע בחודש הבא.'},
+{s:4,tf:1,q:'קנייה ב־12 תשלומים עם ריבית עולה אותו מחיר כמו תשלום אחד.',a:1,e:'תשלומים עם ריבית מייקרים את הקנייה. רק תשלומים בלי ריבית משאירים את המחיר כפי שהוא.'},
+{s:5,q:'מה מופיע בעמודת ״זכות״ בתדפיס בנק?',o:['כסף שנכנס לחשבון, כמו משכורת','כסף שיצא מהחשבון','רק עמלות'],a:0,x:['נכון: זכות היא כסף שנכנס, כמו משכורת.','כסף שיצא נרשם בעמודת חובה.','עמלות הן חיוב ונרשמות בחובה, ובזכות מופיעים כל הסכומים שנכנסו.'],e:'זכות היא כסף שנכנס, וחובה היא כסף שיצא. כך קוראים את התנועות בחשבון.'},
+{s:5,tf:1,q:'כדאי לעבור על התדפיס אחת לחודש כדי לאתר מנויים וחיובים שנשכחו.',a:0,e:'בדיקה חודשית חושפת מנויים ישנים, עמלות וחיובים שלא זיהיתם, ומאפשרת לבטל אותם.'},
+{s:6,q:'מהי משיכת יתר (״מינוס״)?',o:['משיכה מעבר ליתרה, בתוך מסגרת שאישר הבנק, בריבית','הפקדה לחיסכון','הלוואה לרכישת דירה'],a:0,x:['נכון: אשראי זמני בתוך מסגרת, בריבית גבוהה.','הפקדה לחיסכון מגדילה יתרה ואינה מינוס.','הלוואה לדירה היא הלוואה מסודרת ולא משיכת יתר.'],e:'המינוס הוא אשראי זמני בחשבון. הוא מתחיל ברגע שהיתרה שלילית, והריבית עליו גבוהה.'},
+{s:6,tf:1,q:'ריבית המינוס בדרך כלל נמוכה מריבית של הלוואה מסודרת.',a:1,e:'ריבית המינוס בדרך כלל גבוהה יותר. לכן עדיף לתכנן הוצאות, או לקחת הלוואה מסודרת כשיש צורך אמיתי.'},
+{s:7,q:'הפקדת 2,000 ₪ בריבית פשוטה של 4% בשנה ל־3 שנים. כמה ריבית צברת בסך הכול?',o:['80 ₪','240 ₪','250 ₪'],a:1,x:['80 ₪ הם ריבית של שנה אחת בלבד.','נכון: 2,000 × 4% × 3 = 240 ₪.','250 ₪ אינו תוצאה של חישוב פשוט, כי הריבית אחידה בכל שנה.'],e:'2,000 × 4% × 3 = 240 ₪. בריבית פשוטה מחשבים כל שנה על הקרן המקורית.'},
+{s:7,tf:1,q:'בריבית פשוטה הריבית מחושבת כל שנה על הקרן המקורית בלבד.',a:0,e:'בניגוד לריבית דריבית, אין ריבית על הריבית שנצברה.'},
+{s:8,q:'1,000 ₪ בריבית דריבית של 10% לשנתיים. כמה יהיה בסוף?',o:['1,100 ₪','1,200 ₪','1,210 ₪'],a:2,x:['1,100 ₪ הם התוצאה אחרי שנה אחת בלבד.','1,200 ₪ הוא החישוב בריבית פשוטה.','נכון: 1,210 ₪, כי בשנה השנייה הריבית נצברת גם על הריבית.'],e:'1,000 × 1.1 × 1.1 = 1,210 ₪. בשנה השנייה הריבית מחושבת גם על ריבית השנה הראשונה.'},
+{s:8,tf:1,q:'ככל שמתחילים לחסוך מוקדם יותר, ריבית הדריבית עובדת יותר זמן והתוצאה גדלה.',a:0,e:'הזמן הוא המשאב החשוב ביותר בריבית דריבית. התחלה מוקדמת נותנת יתרון גדול גם בסכומים קטנים.'},
+{s:9,q:'מהו אחד התפקידים המרכזיים של בנק ישראל?',o:['לקבוע את המחירים בסופר','לשמור על יציבות מחירים ולהשפיע על הריבית במשק','לנהל את חשבון הבנק של כל אזרח'],a:1,x:['המחירים בסופר נקבעים בשוק ולא בבנק ישראל.','נכון: שמירה על יציבות מחירים והשפעה על הריבית.','בנק ישראל אינו מנהל חשבונות של אזרחים, בנקים מסחריים עושים זאת.'],e:'בנק ישראל שואף ליציבות מחירים, עם יעד אינפלציה של 1% עד 3%, ולכן הוא קובע את הריבית במשק.'},
+{s:9,tf:1,q:'כשבנק ישראל מעלה את הריבית, הלוואות בריבית פריים בדרך כלל מתייקרות.',a:0,e:'ריבית הפריים נקבעת לפי ריבית בנק ישראל ועוד 1.5%, ולכן העלאה מייקרת הלוואות משתנות.'}
+];
+var LET=['א','ב','ג'];
+var SHIP='<svg class="ship" viewBox="0 0 26 22" aria-hidden="true"><path d="M13 1 L20 17 L13 14 L6 17 Z" fill="#4fd1ff" stroke="#08122e" stroke-width="1.2" stroke-linejoin="round"/><path d="M13 14 L13 21" stroke="#ffb938" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function $(id){return document.getElementById(id)}
+var i=0,score=0,streak=0,right=0,shields=3,res=[],answered=false;
+function show(id){['s-start','s-play','s-end'].forEach(function(x){$(x).hidden=(x!==id)});$('hud').hidden=(id!=='s-play');window.scrollTo(0,0)}
+function hud(){$('score').textContent=score.toLocaleString('he-IL');$('streak').textContent=streak;
+  var s='';for(var k=0;k<3;k++)s+=k<shields?'◆':'◇';$('shield').textContent=s;$('shp').setAttribute('aria-label','מגנים: '+shields+' מתוך 3')}
+function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function route(el,cur){
+  el.innerHTML='';
+  PL.forEach(function(n,k){
+    var li=document.createElement('li');var st='';
+    if(cur!==null){var a=res[2*k],b=res[2*k+1];if(a!==null&&b!==null)st=' done';else if(cur===k)st=' now'}
+    li.className='pl'+st;
+    if(st===' now')li.insertAdjacentHTML('beforeend',SHIP);
+    var o=document.createElement('div');o.className='orb o'+k;o.textContent=(st===' done')?'✓':(k+1);li.appendChild(o);
+    li.appendChild(document.createTextNode(n));el.appendChild(li)})}
+function ask(){
+  var q=Q[i];answered=false;hud();route($('prog'),q.s);
+  $('qcard').classList.remove('hit');
+  $('tag').textContent='כוכב לכת '+(q.s+1)+' מתוך 10 · '+PL[q.s]+' · שאלה '+((i%2)+1)+' מתוך 2';
+  $('q').textContent=q.q;$('fb').innerHTML='';
+  var box=$('opts');box.innerHTML='';box.className='opts'+(q.tf?' tf':'');
+  var list;
+  if(q.tf){list=[{t:TF[0],c:q.a===0},{t:TF[1],c:q.a===1}]}
+  else{list=shuffle(q.o.map(function(t,k){return{t:t,c:k===q.a,n:q.x?q.x[k]:''}}))}
+  list.forEach(function(o,k){
+    var b=document.createElement('button');b.type='button';b.className='opt';b.dataset.c=o.c?'1':'0';b.dataset.n=o.n||'';
+    if(!q.tf){var l=document.createElement('span');l.className='ltr';l.textContent=LET[k];b.appendChild(l)}
+    var wp=document.createElement('span');wp.className='ot';var tx=document.createElement('span');tx.textContent=o.t;wp.appendChild(tx);b.appendChild(wp);
+    b.addEventListener('click',function(){pick(b,o.c)});box.appendChild(b)});
+}
+function pick(btn,ok){
+  if(answered)return;answered=true;var q=Q[i];
+  $('opts').querySelectorAll('.opt').forEach(function(b){b.disabled=true;var m=document.createElement('span');m.className='mark';
+    if(b.dataset.c==='1'){b.classList.add('correct');m.textContent='✓ נכון'}
+    else if(b===btn){b.classList.add('wrong');m.textContent='✗ לא נכון'}
+    if(b.dataset.n){var nt=document.createElement('small');nt.className='nt';nt.textContent=b.dataset.n;b.querySelector('.ot').appendChild(nt)}
+    if(m.textContent)b.appendChild(m)});
+  var pts=0,bonus=0,repaired=false;
+  if(ok){right++;streak++;pts=100;if(streak>=3){bonus=50;if(shields<3){shields++;repaired=true}}score+=pts+bonus}
+  else{streak=0;if(shields>0)shields--;$('qcard').classList.add('hit')}
+  res[i]=ok;hud();
+  var fb=document.createElement('div');fb.className='fb '+(ok?'ok':'no');
+  var h=document.createElement('h3');h.textContent=ok?'✓ נכון! הספינה מתקדמת':'✗ לא נכון, פגיעה במגן';fb.appendChild(h);
+  var w=document.createElement('p');w.className='why';w.textContent=q.e;fb.appendChild(w);
+  var p=document.createElement('p');p.className='pts';
+  p.textContent=ok?('+'+(pts+bonus)+' ₪ לקופת הצוות'+(bonus?' (בונוס רצף'+(repaired?', מגן תוקן':'')+')':'')):'הפעם בלי תוספת לקופה. הרצף התאפס ('+shields+' מגנים נותרו).';fb.appendChild(p);
+  var r=document.createElement('div');r.className='row';
+  var nb=document.createElement('button');nb.type='button';nb.className='btn';nb.textContent=(i===Q.length-1)?'לסיכום המסע':'ממשיכים';
+  nb.addEventListener('click',next);r.appendChild(nb);fb.appendChild(r);
+  $('fb').appendChild(fb);nb.focus();
+}
+function next(){i++;if(i>=Q.length){finish()}else{ask();$('tag').scrollIntoView({block:'start'})}}
+function finish(){
+  show('s-end');
+  var rank=right>=18?'מפקד/ת הצי הגלקטי':right>=14?'קפטן/ית כוכבים':right>=9?'טייס/ת מוכשר/ת':'צוער/ת בהכשרה';
+  $('rank').textContent='הדרגה שלכם: '+rank;$('fscore').textContent=score.toLocaleString('he-IL')+' ₪';
+  var weak=[],ul=$('res');ul.innerHTML='';
+  PL.forEach(function(n,k){var a=res[2*k],b=res[2*k+1];if(!a||!b)weak.push(n);
+    var li=document.createElement('li');var s=document.createElement('span');s.textContent=(k+1)+'. '+n;
+    var m=document.createElement('b');m.setAttribute('aria-label',(a?'נכון':'לא נכון')+' ו'+(b?'נכון':'לא נכון'));m.textContent=(a?'✓':'✗')+' '+(b?'✓':'✗');
+    li.appendChild(s);li.appendChild(m);ul.appendChild(li)});
+  $('fmsg').textContent='עניתם נכון על '+right+' מתוך '+Q.length+' שאלות, ונותרו לכם '+shields+' מגנים.'+(weak.length?' כדאי לחזור לכוכבים: '+weak.join(', ')+'.':' כל כוכבי הלכת נוקו ללא טעות, וגם מגדלור הכסף פועל שוב.');
+}
+function begin(){i=0;score=0;streak=0;right=0;shields=3;res=Q.map(function(){return null});show('s-play');ask()}
+$('go').addEventListener('click',begin);
+$('again').addEventListener('click',begin);
+route($('map'),null);show('s-start');
+
+/* starfield */
+var cv=$('stars'),cx=cv.getContext('2d'),stars=[],still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sizeCv(){cv.width=window.innerWidth;cv.height=window.innerHeight;stars=[];var n=Math.round(cv.width*cv.height/9000);
+  for(var k=0;k<n;k++)stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.3,p:Math.random()*6.28,v:Math.random()*.02+.005,d:Math.random()*.15+.03})}
+function draw(t){cx.clearRect(0,0,cv.width,cv.height);
+  stars.forEach(function(s){var a=.45+.45*Math.sin(s.p+t*s.v*.06);cx.globalAlpha=a;cx.fillStyle='#dfe8ff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill();
+    if(!still){s.y+=s.d;if(s.y>cv.height){s.y=0;s.x=Math.random()*cv.width}}});cx.globalAlpha=1}
+function loop(t){if(!document.hidden)draw(t);if(!still)requestAnimationFrame(loop)}
+sizeCv();window.addEventListener('resize',sizeCv);
+if(still){draw(0)}else{requestAnimationFrame(loop)}
+})();
+</script>
+
+</body></html>
